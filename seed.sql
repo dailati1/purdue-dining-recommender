@@ -1,0 +1,46 @@
+INSERT OR IGNORE INTO hall (name) VALUES
+	('Wiley'),
+	('Windsor'),
+	('Hillenbrand'),
+	('Ford'),
+	('Earhart');
+
+INSERT OR IGNORE INTO category (name) VALUES
+	('Pizza'),
+	('Vegetarian'),
+	('Desserts'),
+	('Salad Bar'),
+	('Grill'),
+	('Asian'),
+	('Mexican');
+
+INSERT OR IGNORE INTO hall_category (hall_id, category_id) VALUES
+	((SELECT id FROM hall WHERE name = 'Wiley'), (SELECT id FROM category WHERE name = 'Pizza')),
+	((SELECT id FROM hall WHERE name = 'Wiley'), (SELECT id FROM category WHERE name = 'Salad Bar')),
+	((SELECT id FROM hall WHERE name = 'Wiley'), (SELECT id FROM category WHERE name = 'Mexican')),
+	((SELECT id FROM hall WHERE name = 'Wiley'), (SELECT id FROM category WHERE name = 'Desserts')),
+	((SELECT id FROM hall WHERE name = 'Wiley'), (SELECT id FROM category WHERE name = 'Asian')),
+	((SELECT id FROM hall WHERE name = 'Wiley'), (SELECT id FROM category WHERE name = 'Grill')),
+	((SELECT id FROM hall WHERE name = 'Wiley'), (SELECT id FROM category WHERE name = 'Vegetarian')),
+	((SELECT id FROM hall WHERE name = 'Windsor'), (SELECT id FROM category WHERE name = 'Grill')),
+	((SELECT id FROM hall WHERE name = 'Windsor'), (SELECT id FROM category WHERE name = 'Salad Bar')),
+	((SELECT id FROM hall WHERE name = 'Windsor'), (SELECT id FROM category WHERE name = 'Desserts')),
+	((SELECT id FROM hall WHERE name = 'Windsor'), (SELECT id FROM category WHERE name = 'Asian')),
+	((SELECT id FROM hall WHERE name = 'Windsor'), (SELECT id FROM category WHERE name = 'Vegetarian')), 
+	((SELECT id FROM hall WHERE name = 'Hillenbrand'), (SELECT id FROM category WHERE name = 'Salad Bar')), 
+	((SELECT id FROM hall WHERE name = 'Hillenbrand'), (SELECT id FROM category WHERE name = 'Desserts')),
+	((SELECT id FROM hall WHERE name = 'Hillenbrand'), (SELECT id FROM category WHERE name = 'Grill')),
+	((SELECT id FROM hall WHERE name = 'Hillenbrand'), (SELECT id FROM category WHERE name = 'Asian')),
+	((SELECT id FROM hall WHERE name = 'Hillenbrand'), (SELECT id FROM category WHERE name = 'Mexican')),
+	((SELECT id FROM hall WHERE name = 'Ford'), (SELECT id FROM category WHERE name = 'Salad Bar')),
+	((SELECT id FROM hall WHERE name = 'Ford'), (SELECT id FROM category WHERE name = 'Pizza')),
+	((SELECT id FROM hall WHERE name = 'Ford'), (SELECT id FROM category WHERE name = 'Grill')),
+	((SELECT id FROM hall WHERE name = 'Ford'), (SELECT id FROM category WHERE name = 'Asian')),
+	((SELECT id FROM hall WHERE name = 'Ford'), (SELECT id FROM category WHERE name = 'Desserts')),
+	((SELECT id FROM hall WHERE name = 'Ford'), (SELECT id FROM category WHERE name = 'Vegetarian')),
+	((SELECT id FROM hall WHERE name = 'Ford'), (SELECT id FROM category WHERE name = 'Mexican')),
+	((SELECT id FROM hall WHERE name = 'Earhart'), (SELECT id FROM category WHERE name = 'Vegetarian')),
+	((SELECT id FROM hall WHERE name = 'Earhart'), (SELECT id FROM category WHERE name = 'Salad Bar')),
+	((SELECT id FROM hall WHERE name = 'Earhart'), (SELECT id FROM category WHERE name = 'Grill')),
+	((SELECT id FROM hall WHERE name = 'Earhart'), (SELECT id FROM category WHERE name = 'Asian')),
+	((SELECT id FROM hall WHERE name = 'Earhart'), (SELECT id FROM category WHERE name = 'Pizza'));
