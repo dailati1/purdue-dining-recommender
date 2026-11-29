@@ -1,4 +1,4 @@
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 import sqlite3
 
 app = Flask(__name__) #creates web app
@@ -35,6 +35,18 @@ def home():
 def halls():
     hall_dict = get_hall_categories()
     return render_template("halls.html", halls=hall_dict)
+
+@app.route("/recommend", methods=["GET", "POST"])
+def recommend():
+    connection = get_db()
+    rows = connection.execute("""SELECT name FROM category ORDER BY name""").fetchall()
+    connection.close()
+    categorynames = [row["name"] for row in rows]
+    if request.method == "POST":
+        chosen = request.form.getlist("categorynames")
+        print(chosen)
+        return "got it"
+    return render_template("recommend.html", categorynames=categorynames)
 
 if __name__ == "__main__": #only runs when I run 'python app.py' in terminal
     app.run(debug=True) #starts server

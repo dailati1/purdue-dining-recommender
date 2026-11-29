@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h1>What are you craving?</h1>
+    <p class="text-muted">Select the foods you like and we'll rank the dining halls.</p>
+    <form method="POST">
+        {% for categoryname in categorynames %}
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox"
+                name="categorynames" value="{{ categoryname }}" id="categoryname-{{ loop.index }}">
+            <label class="form-check-label" for="categoryname-{{ loop.index }}">{{ categoryname }}</label>
+        </div>
+        {% endfor %}
+        <button type="submit" class="btn btn-primary">Submit</button>
+    </form>
+</div>
+{% endblock %}
