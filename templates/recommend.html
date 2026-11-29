@@ -4,6 +4,9 @@
 <div class="container mt-4">
     <h1>What are you craving?</h1>
     <p class="text-muted">Select the foods you like and we'll rank the dining halls.</p>
+    {% if error %}
+    <div class="alert alert-warning">{{ error }}</div>
+    {% endif %}
     <form method="POST">
         {% for categoryname in categorynames %}
         <div class="form-check">

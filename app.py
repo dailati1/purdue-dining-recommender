@@ -3,13 +3,13 @@ import sqlite3
 
 app = Flask(__name__) #creates web app
 
-def get_db(): #connect database
-    connection = sqlite3.connect("dining.db")
-    connection.row_factory = sqlite3.Row
-    connection.execute("PRAGMA foreign_keys = ON") #this is so we can use foreign keys
+def get_db(): #connect database. this is called by any function that needs the data
+    connection = sqlite3.connect("dining.db") #opens connection to SQLite databse
+    connection.row_factory = sqlite3.Row #lets us read columns by name instead by position
+    connection.execute("PRAGMA foreign_keys = ON") #SQLite ignores foreign key rules unless this is turned on
     return connection
 
-def get_hall_categories():
+def get_hall_categories(): #returns dictionary mapping each hall to a list of its categories
     connection = get_db()
     rows = connection.execute("""
         SELECT hall.name AS hall_name, category.name AS category_name
@@ -19,15 +19,18 @@ def get_hall_categories():
         ORDER by hall.name
     """).fetchall()
     connection.close()
+    #query returns one row per pair. 
+    #this groups rows into a dictionary of lists
     hall_dict = {}
     for row in rows:
         name = row["hall_name"]
-        if name not in hall_dict:
+        if name not in hall_dict: #first time we see this hall, start an empty list
             hall_dict[name] = []
         hall_dict[name].append(row["category_name"])
     return hall_dict
 
-def score_halls(chosen, hall_dict):
+def score_halls(chosen, hall_dict): #rank halls by user's chosen categories
+    #score = number of matches
     results = []
     for hall, categories in hall_dict.items():
         matched = [c for c in categories if c in chosen]
@@ -36,6 +39,8 @@ def score_halls(chosen, hall_dict):
             "score": len(matched),
             "matched": matched,
         })
+        #highest score first
+        #key=lambda: sort() to compar each result's "score"
     results.sort(key=lambda r: r["score"], reverse=True)
     return results 
 
@@ -46,20 +51,27 @@ def home():
 @app.route("/halls")
 def halls():
     hall_dict = get_hall_categories()
+    #halls = hall_dict -> variable name the template uses: halls.items()
     return render_template("halls.html", halls=hall_dict)
 
+#GET = user visited the page
+#POST = user submitted the form
 @app.route("/recommend", methods=["GET", "POST"])
 def recommend():
+    #fetch category names for the checkboxes
     connection = get_db()
     rows = connection.execute("""SELECT name FROM category ORDER BY name""").fetchall()
     connection.close()
     categorynames = [row["name"] for row in rows]
     if request.method == "POST":
         chosen = request.form.getlist("categorynames")
+        if not chosen: #if nothing selected, error message
+            return render_template("recommend.html", categorynames=categorynames,
+                                   error="Pick at least one category.")
         hall_dict = get_hall_categories()
         results = score_halls(chosen, hall_dict)
-        print(results)
-        return "got it"
+        results = [r for r in results if r["score"] > 0]   # drop halls with no matches
+        return render_template("results.html", results=results, chosen=chosen)
     return render_template("recommend.html", categorynames=categorynames)
 
 if __name__ == "__main__": #only runs when I run 'python app.py' in terminal

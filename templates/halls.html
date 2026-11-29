@@ -3,15 +3,6 @@
 {% block content %}
 <div class="container mt-4">
   <h1>Dining Halls</h1>
-  <!-- loop to print hall + categories -->
-  <!-- {% for hall, categories in halls.items() %}
-    <h2>{{ hall }}</h2>
-    <ul>
-      {% for category in categories %}
-        <li>{{ category }}</li>
-      {% endfor %}
-    </ul>
-  {% endfor %} -->
   <div class="accordion" id="accordionPanelsStayOpenExample">
     {% for hall, categories in halls.items() %}
     <div class="accordion-item">

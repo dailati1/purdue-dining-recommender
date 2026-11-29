@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h1>Your Recommendations</h1>
+  {% for result in results %}
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title">#{{ loop.index }}: {{ result.name }}</h5>
+      <p>{{ result.score }} of {{ chosen|length }} matches</p>
+      {% for category in result.matched %}
+        <span class="badge text-bg-success">{{ category }}</span>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  
+  {% if not results %}
+  <h2>No halls matched. Try different categories.</h2>
+  {% endif %}
+  <a href="{{ url_for('recommend') }}" class="btn btn-secondary">Start over</a>
+</div>
+{% endblock %}
