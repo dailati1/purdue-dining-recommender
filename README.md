@@ -90,3 +90,4 @@ Visit `http://127.0.0.1:5000/recommend`, check the foods you like, and click sub
 - [ ] Improve recommendation algorithm with weighted preferences
 - [ ] Mobile-friendly design
 - [ ] User accounts and login system
+- [ ] Pull real menu data and map menu items to categories automatically
