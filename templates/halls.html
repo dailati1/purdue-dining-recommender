@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+  <h1>Dining Halls</h1>
+  <!-- loop to print hall + categories -->
+  <!-- {% for hall, categories in halls.items() %}
+    <h2>{{ hall }}</h2>
+    <ul>
+      {% for category in categories %}
+        <li>{{ category }}</li>
+      {% endfor %}
+    </ul>
+  {% endfor %} -->
+  <div class="accordion" id="accordionPanelsStayOpenExample">
+    {% for hall, categories in halls.items() %}
+    <div class="accordion-item">
+        <h2 class="accordion-header">
+        <button class="accordion-button {% if not loop.first %}collapsed{% endif %}" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ loop.index }}" aria-expanded="{{ 'true' if loop.first else 'false' }}" aria-controls="collapse-{{ loop.index }}">
+            {{ hall }}
+        </button>
+        </h2>
+        <div id="collapse-{{ loop.index }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}">
+        <div class="accordion-body">
+                {% for category in categories %}
+                    <span class ="badge text-bg-secondary">{{ category }}</span>
+                {% endfor %}
+        </div>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+</div>
+{% endblock %}
