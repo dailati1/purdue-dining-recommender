@@ -3,19 +3,36 @@
 {% block content %}
 <div class="container mt-4">
     <h1>What are you craving?</h1>
-    <p class="text-muted">Select the foods you like and we'll rank the dining halls.</p>
+
     {% if error %}
     <div class="alert alert-warning">{{ error }}</div>
     {% endif %}
+
     <form method="POST">
-        {% for categoryname in categorynames %}
+        <h4 class="mt-3">Dietary needs (required)</h4>
+        <p class="text-muted">Halls that don't offer a selected option will be left out.</p>
+        {% for name in dietary_names %}
         <div class="form-check">
             <input class="form-check-input" type="checkbox"
-                name="categorynames" value="{{ categoryname }}" id="categoryname-{{ loop.index }}">
-            <label class="form-check-label" for="categoryname-{{ loop.index }}">{{ categoryname }}</label>
+                name="required" value="{{ name }}" id="dietary-{{ loop.index }}">
+            <label class="form-check-label" for="dietary-{{ loop.index }}">{{ name }}</label>
         </div>
         {% endfor %}
-        <button type="submit" class="btn btn-primary">Submit</button>
+        <p class="text-muted small mt-2">
+            Dietary options are based on category data entered by hand. If you have a
+            food allergy, check with the dining court directly.
+        </p>
+
+        <h4 class="mt-4">Foods you like</h4>
+        {% for name in preference_names %}
+        <div class="form-check">
+            <input class="form-check-input" type="checkbox"
+                name="categorynames" value="{{ name }}" id="pref-{{ loop.index }}">
+            <label class="form-check-label" for="pref-{{ loop.index }}">{{ name }}</label>
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary mt-3">Find My Dining Hall</button>
     </form>
 </div>
 {% endblock %}

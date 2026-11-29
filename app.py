@@ -60,19 +60,28 @@ def halls():
 def recommend():
     #fetch category names for the checkboxes
     connection = get_db()
-    rows = connection.execute("""SELECT name FROM category ORDER BY name""").fetchall()
+    rows = connection.execute("""SELECT name, is_dietary FROM category ORDER BY name""").fetchall()
     connection.close()
-    categorynames = [row["name"] for row in rows]
+    #split categories into two groups using the is_dietary flag
+    dietary_names = [r["name"] for r in rows if r["is_dietary"]]
+    preference_names = [r["name"] for r in rows if not r["is_dietary"]]
     if request.method == "POST":
-        chosen = request.form.getlist("categorynames")
-        if not chosen: #if nothing selected, error message
-            return render_template("recommend.html", categorynames=categorynames,
+        chosen = request.form.getlist("categorynames")  #foods the user likes
+        required = request.form.getlist("required")     #dietary needs
+        print(required)  #temporary check, remove after testing
+        #only an error if the user picked neither kind
+        if not chosen and not required:
+            return render_template("recommend.html",
+                                   dietary_names=dietary_names,
+                                   preference_names=preference_names,
                                    error="Pick at least one category.")
         hall_dict = get_hall_categories()
         results = score_halls(chosen, hall_dict)
         results = [r for r in results if r["score"] > 0]   # drop halls with no matches
         return render_template("results.html", results=results, chosen=chosen)
-    return render_template("recommend.html", categorynames=categorynames)
+    return render_template("recommend.html",
+                           dietary_names=dietary_names,
+                           preference_names=preference_names)
 
 if __name__ == "__main__": #only runs when I run 'python app.py' in terminal
     app.run(debug=True) #starts server
