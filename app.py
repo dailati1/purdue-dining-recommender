@@ -27,6 +27,18 @@ def get_hall_categories():
         hall_dict[name].append(row["category_name"])
     return hall_dict
 
+def score_halls(chosen, hall_dict):
+    results = []
+    for hall, categories in hall_dict.items():
+        matched = [c for c in categories if c in chosen]
+        results.append({
+            "name": hall,
+            "score": len(matched),
+            "matched": matched,
+        })
+    results.sort(key=lambda r: r["score"], reverse=True)
+    return results 
+
 @app.route("/") #when someone visits /, run function below
 def home():
     return render_template("index.html") #send back templates/index.htm
@@ -44,7 +56,9 @@ def recommend():
     categorynames = [row["name"] for row in rows]
     if request.method == "POST":
         chosen = request.form.getlist("categorynames")
-        print(chosen)
+        hall_dict = get_hall_categories()
+        results = score_halls(chosen, hall_dict)
+        print(results)
         return "got it"
     return render_template("recommend.html", categorynames=categorynames)
 
