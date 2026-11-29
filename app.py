@@ -91,7 +91,7 @@ def recommend():
         #with only dietary needs, every hall that passed the filter is a valid result
         if chosen:
             results = [r for r in results if r["score"] > 0]
-        return render_template("results.html", results=results, chosen=chosen)
+        return render_template("results.html", results=results, chosen=chosen, required=required)
     return render_template("recommend.html",
                            dietary_names=dietary_names,
                            preference_names=preference_names)

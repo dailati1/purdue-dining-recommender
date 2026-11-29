@@ -3,23 +3,48 @@
 {% block content %}
 <div class="container mt-4">
   <h1>Your Recommendations</h1>
+  {% if required %}
+  <p>
+    Filtering by:
+    {% for r in required %}
+      <span class="badge text-bg-primary">{{ r }}</span>
+    {% endfor %}
+  </p>
+  {% endif %}
   {% for result in results %}
   <div class="card mb-3">
     <div class="card-body">
       <h5 class="card-title">#{{ loop.index }}: {{ result.name }}</h5>
+
       {% if chosen %}
       <p>{{ result.score }} of {{ chosen|length }} matches</p>
       {% endif %}
+
       {% for category in result.matched %}
         <span class="badge text-bg-success">{{ category }}</span>
       {% endfor %}
+
+      {% if required %}
+      <p class="text-muted small mt-2">Meets: {{ required|join(", ") }}</p>
+      {% endif %}
     </div>
   </div>
   {% endfor %}
-  
+    
   {% if not results %}
-  <h2>No halls matched. Try different categories.</h2>
+    {% if required %}
+      <h2>No dining hall offers all of: {{ required|join(", ") }}.</h2>
+      <p>Try removing one of your dietary requirements.</p>
+    {% else %}
+      <h2>No halls matched. Try different categories.</h2>
+    {% endif %}
   {% endif %}
+
+  <p class="text-muted small">
+  Dietary options are based on category data entered by hand. If you have a
+  food allergy, check with the dining court directly.
+  </p>
+
   <a href="{{ url_for('recommend') }}" class="btn btn-secondary">Start over</a>
 </div>
 {% endblock %}
