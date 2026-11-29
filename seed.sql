@@ -5,14 +5,16 @@ INSERT OR IGNORE INTO hall (name) VALUES
 	('Ford'),
 	('Earhart');
 
-INSERT OR IGNORE INTO category (name) VALUES
-	('Pizza'),
-	('Vegetarian'),
-	('Desserts'),
-	('Salad Bar'),
-	('Grill'),
-	('Asian'),
-	('Mexican');
+INSERT OR IGNORE INTO category (name, is_dietary) VALUES
+	('Pizza', 0),
+	('Vegetarian', 1),
+	('Vegan', 1),
+	('Gluten-Free', 1),
+	('Desserts', 0),
+	('Salad Bar', 0),
+	('Grill', 0),
+	('Asian', 0),
+	('Mexican', 0);
 
 INSERT OR IGNORE INTO hall_category (hall_id, category_id) VALUES
 	((SELECT id FROM hall WHERE name = 'Wiley'), (SELECT id FROM category WHERE name = 'Pizza')),
@@ -22,11 +24,13 @@ INSERT OR IGNORE INTO hall_category (hall_id, category_id) VALUES
 	((SELECT id FROM hall WHERE name = 'Wiley'), (SELECT id FROM category WHERE name = 'Asian')),
 	((SELECT id FROM hall WHERE name = 'Wiley'), (SELECT id FROM category WHERE name = 'Grill')),
 	((SELECT id FROM hall WHERE name = 'Wiley'), (SELECT id FROM category WHERE name = 'Vegetarian')),
+	((SELECT id FROM hall WHERE name = 'Wiley'), (SELECT id FROM category WHERE name = 'Gluten-Free')),
 	((SELECT id FROM hall WHERE name = 'Windsor'), (SELECT id FROM category WHERE name = 'Grill')),
 	((SELECT id FROM hall WHERE name = 'Windsor'), (SELECT id FROM category WHERE name = 'Salad Bar')),
 	((SELECT id FROM hall WHERE name = 'Windsor'), (SELECT id FROM category WHERE name = 'Desserts')),
 	((SELECT id FROM hall WHERE name = 'Windsor'), (SELECT id FROM category WHERE name = 'Asian')),
-	((SELECT id FROM hall WHERE name = 'Windsor'), (SELECT id FROM category WHERE name = 'Vegetarian')), 
+	((SELECT id FROM hall WHERE name = 'Windsor'), (SELECT id FROM category WHERE name = 'Vegetarian')),
+	((SELECT id FROM hall WHERE name = 'Windsor'), (SELECT id FROM category WHERE name = 'Vegan')), 
 	((SELECT id FROM hall WHERE name = 'Hillenbrand'), (SELECT id FROM category WHERE name = 'Salad Bar')), 
 	((SELECT id FROM hall WHERE name = 'Hillenbrand'), (SELECT id FROM category WHERE name = 'Desserts')),
 	((SELECT id FROM hall WHERE name = 'Hillenbrand'), (SELECT id FROM category WHERE name = 'Grill')),

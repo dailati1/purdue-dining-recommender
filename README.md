@@ -18,6 +18,8 @@ Users pick the food categories they like, and each hall gets a score equal to th
 
 Users can also mark dietary needs (Vegetarian, Vegan, Gluten-Free) as required. Before scoring, any hall that doesn't offer every required category is removed, so a restriction excludes a hall entirely instead of just lowering its score. Dietary options are based on category data entered by hand, so anyone with a food allergy should check with the dining court directly.
 
+Users can also mark dietary needs (Vegetarian, Vegan, Gluten-Free) as required. Before scoring, any hall that doesn't offer every required category is removed, so a restriction excludes a hall entirely instead of just lowering its score. Dietary options are based on category data entered by hand, so anyone with a food allergy should check with the dining court directly.
+
 ![System diagram](docs/systemdiagram.png)
 
 ## Tech Stack
@@ -67,7 +69,7 @@ Visit `http://127.0.0.1:5000/recommend`, check the foods you like, and click sub
 
 **Output:** only halls that offer Gluten-Free are shown, ranked by how many liked foods they match, with the matched categories listed on each card.
 
-![Recommendation results](docs/results-dietary.png)
+![Recommendation results with dietary filter](docs/results-dietary.png)
 
 ## Roadmap
 

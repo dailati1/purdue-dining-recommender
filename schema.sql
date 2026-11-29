@@ -11,7 +11,8 @@ CREATE TABLE IF NOT EXISTS hall (
 -- stores each food category once
 CREATE TABLE IF NOT EXISTS category (
     id INTEGER PRIMARY KEY, -- auto-numbered unique ID for each category
-    name TEXT NOT NULL UNIQUE -- category name; required, no duplicates
+    name TEXT NOT NULL UNIQUE, -- category name; required, no duplicates
+    is_dietary INTEGER NOT NULL DEFAULT 0 -- 0 = no, 1 = yes
 );
 
 -- link table: each row means this hall offers this category

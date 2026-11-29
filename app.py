@@ -44,6 +44,15 @@ def score_halls(chosen, hall_dict): #rank halls by user's chosen categories
     results.sort(key=lambda r: r["score"], reverse=True)
     return results 
 
+def filter_halls(required, hall_dict): #keep only halls that offer ALL required dietary categories
+    allowed = {}
+    for hall, categories in hall_dict.items():
+        # all() is True only if every required category is in this hall's list.
+        # If required is empty, all() is True for every hall, so nobody is removed.
+        if all(r in categories for r in required):
+            allowed[hall] = categories
+    return allowed
+
 @app.route("/") #when someone visits /, run function below
 def home():
     return render_template("index.html") #send back templates/index.htm
@@ -60,19 +69,32 @@ def halls():
 def recommend():
     #fetch category names for the checkboxes
     connection = get_db()
-    rows = connection.execute("""SELECT name FROM category ORDER BY name""").fetchall()
+    rows = connection.execute("""SELECT name, is_dietary FROM category ORDER BY name""").fetchall()
     connection.close()
-    categorynames = [row["name"] for row in rows]
+    #split categories into two groups using the is_dietary flag
+    dietary_names = [r["name"] for r in rows if r["is_dietary"]]
+    preference_names = [r["name"] for r in rows if not r["is_dietary"]]
     if request.method == "POST":
-        chosen = request.form.getlist("categorynames")
-        if not chosen: #if nothing selected, error message
-            return render_template("recommend.html", categorynames=categorynames,
+        chosen = request.form.getlist("categorynames")  #foods the user likes
+        required = request.form.getlist("required")     #dietary needs
+        #only an error if the user picked neither kind
+        if not chosen and not required:
+            return render_template("recommend.html",
+                                   dietary_names=dietary_names,
+                                   preference_names=preference_names,
                                    error="Pick at least one category.")
         hall_dict = get_hall_categories()
+        #remove halls missing a required dietary category BEFORE scoring
+        hall_dict = filter_halls(required, hall_dict)
         results = score_halls(chosen, hall_dict)
-        results = [r for r in results if r["score"] > 0]   # drop halls with no matches
-        return render_template("results.html", results=results, chosen=chosen)
-    return render_template("recommend.html", categorynames=categorynames)
+        #only drop zero-score halls when the user picked food preferences;
+        #with only dietary needs, every hall that passed the filter is a valid result
+        if chosen:
+            results = [r for r in results if r["score"] > 0]
+        return render_template("results.html", results=results, chosen=chosen, required=required)
+    return render_template("recommend.html",
+                           dietary_names=dietary_names,
+                           preference_names=preference_names)
 
 if __name__ == "__main__": #only runs when I run 'python app.py' in terminal
     app.run(debug=True) #starts server
