@@ -14,8 +14,9 @@ When a student visits the site, their browser sends a request to a Flask route i
 
 The database is built by `init_db.py`, which runs `schema.sql` (the table structure) and then `seed.sql` (the dining halls, categories, and links). The `dining.db` file isn't committed to the repository, so it has to be created once during setup.
 
-**Planned:** a recommender that lets users pick categories they like, gives each hall a match score based on how many of those categories it offers, and ranks the halls from best to worst match.
-![System diagram](docs/SystemDiagramDiningRecommender.drawio.png)
+Users pick the food categories they like, and each hall gets a score equal to the number of those categories it offers. Halls are ranked from best to worst match, and halls that match none of the chosen categories are left out of the results. Each result also lists the categories that matched, so you can see why a hall was recommended.
+
+![System diagram](docs/systemdiagram.png)
 
 ## Tech Stack
 
@@ -23,31 +24,48 @@ The database is built by `init_db.py`, which runs `schema.sql` (the table struct
 - **Framework:** Flask
 - **Database:** SQLite (via the built-in sqlite3 module)
 - **Frontend:** HTML, Jinja templates, Bootstrap 5 (via CDN)
+- **Data:** Dining hall categories entered by hand based on Purdue dining court menus and student experience (stored in `seed.sql`)
 - **Tools:** Git/GitHub, VS Code
 
 ## Setup
 
-1. git clone https://github.com/dailati1/purdue-dining-recommender/edit/main/README.md
-2. cd purdue-dining-recommender
-3. python -m venv venv
-4. source venv/bin/activate (Windows: venv\Scripts\activate)
-5. pip install -r requirements.txt
-6. python init_db.py
-7. python app.py
-   
-After starting the app, open http://127.0.0.1:5000 and this will be the website the app is running
+1. Clone the repo and enter the folder:
+   ```
+   git clone https://github.com/dailati1/purdue-dining-recommender.git
+   cd purdue-dining-recommender
+   ```
+2. Create and activate a virtual environment:
+   ```
+   python -m venv venv
+   source venv/bin/activate        # Windows: venv\Scripts\activate
+   ```
+3. Install dependencies:
+   ```
+   pip install -r requirements.txt
+   ```
+4. Build the database (run once; creates `dining.db`):
+   ```
+   python init_db.py
+   ```
+5. Start the app:
+   ```
+   python app.py
+   ```
+6. Open http://127.0.0.1:5000 in your browser.
 
-Note: I used python3 since python was not working for me.
+**Note:** if `python` isn't found on your system, use `python3` instead (for example, `python3 -m venv venv`).
 
 ## Example
 
-Visiting `http://127.0.0.1:5000/halls` shows every dining hall with the food categories it offers.
+Visit `http://127.0.0.1:5000/recommend`, check the foods you like, and click submit.
 
-![Dining halls page](docs/halls-page.png)
+**Input:** select Pizza and Vegetarian.
 
-**Input:** open the `/halls` page and expand the Earhart panel.
+![Recommendation form](docs/recommender-page.png)
 
-**Output:** a list of Earhart's categories (for example: Asian, Grill, Pizza, Salad Bar, Vegetarian).
+**Output:** the halls that match, ranked from best to worst, each with the categories it matched.
+
+![Recommendation results](docs/results-page.png)
 
 ## Roadmap
 
@@ -55,10 +73,10 @@ Visiting `http://127.0.0.1:5000/halls` shows every dining hall with the food cat
 - [x] Store information about Purdue dining halls
 - [x] Store food categories available at each dining hall
 - [x] Basic website navigation and layout
-- [ ] Create a form where users select food preferences
-- [ ] Compare user preferences to dining hall categories
-- [ ] Recommend the best dining halls based on matches
-- [ ] Display recommendation results and match scores
+- [x] Create a form where users select food preferences
+- [x] Compare user preferences to dining hall categories
+- [x] Recommend the best dining halls based on matches
+- [x] Display recommendation results and match scores
 
 ### Schedule features
 - [ ] Save favorite dining halls
