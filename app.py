@@ -9,12 +9,7 @@ def get_db(): #connect database
     connection.execute("PRAGMA foreign_keys = ON") #this is so we can use foreign keys
     return connection
 
-@app.route("/") #when someone visits /, run function below
-def home():
-    return render_template("index.html") #send back templates/index.htm
-
-@app.route("/halls")
-def halls():
+def get_hall_categories():
     connection = get_db()
     rows = connection.execute("""
         SELECT hall.name AS hall_name, category.name AS category_name
@@ -30,6 +25,15 @@ def halls():
         if name not in hall_dict:
             hall_dict[name] = []
         hall_dict[name].append(row["category_name"])
+    return hall_dict
+
+@app.route("/") #when someone visits /, run function below
+def home():
+    return render_template("index.html") #send back templates/index.htm
+
+@app.route("/halls")
+def halls():
+    hall_dict = get_hall_categories()
     return render_template("halls.html", halls=hall_dict)
 
 if __name__ == "__main__": #only runs when I run 'python app.py' in terminal
