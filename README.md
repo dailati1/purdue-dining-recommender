@@ -91,3 +91,6 @@ Visit `http://127.0.0.1:5000/recommend`, check the foods you like, and click sub
 - [ ] Mobile-friendly design
 - [ ] User accounts and login system
 - [ ] Pull real menu data and map menu items to categories automatically
+
+## Video
+https://youtu.be/HA1_h4VJafw
